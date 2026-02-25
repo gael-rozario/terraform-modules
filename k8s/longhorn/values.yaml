@@ -1,0 +1,259 @@
+global:
+  tolerations: []
+  nodeSelector: {}
+  cattle:
+    systemDefaultRegistry: ""
+    windowsCluster:
+      enabled: false
+      tolerations:
+      - key: "cattle.io/os"
+        value: "linux"
+        effect: "NoSchedule"
+        operator: "Equal"
+      nodeSelector:
+        kubernetes.io/os: "linux"
+      defaultSetting:
+        taintToleration: cattle.io/os=linux:NoSchedule
+        systemManagedComponentsNodeSelector: kubernetes.io/os:linux
+
+networkPolicies:
+  enabled: false
+  type: "k3s"
+
+image:
+  longhorn:
+    engine:
+      repository: longhornio/longhorn-engine
+      tag: v1.7.2
+    manager:
+      repository: longhornio/longhorn-manager
+      tag: v1.7.2
+    ui:
+      repository: longhornio/longhorn-ui
+      tag: v1.7.2
+    instanceManager:
+      repository: longhornio/longhorn-instance-manager
+      tag: v1.7.2
+    shareManager:
+      repository: longhornio/longhorn-share-manager
+      tag: v1.7.2
+    backingImageManager:
+      repository: longhornio/backing-image-manager
+      tag: v1.7.2
+    supportBundleKit:
+      repository: longhornio/support-bundle-kit
+      tag: v0.0.45
+  csi:
+    attacher:
+      repository: longhornio/csi-attacher
+      tag: v4.7.0
+    provisioner:
+      repository: longhornio/csi-provisioner
+      tag: v4.0.1-20241007
+    nodeDriverRegistrar:
+      repository: longhornio/csi-node-driver-registrar
+      tag: v2.12.0
+    resizer:
+      repository: longhornio/csi-resizer
+      tag: v1.12.0
+    snapshotter:
+      repository: longhornio/csi-snapshotter
+      tag: v7.0.2-20241007
+    livenessProbe:
+      repository: longhornio/livenessprobe
+      tag: v2.14.0
+  openshift:
+    oauthProxy:
+      repository: ""
+      tag: ""
+  pullPolicy: IfNotPresent
+
+service:
+  ui:
+    type: ClusterIP
+    nodePort: null
+  manager:
+    type: ClusterIP
+    nodePort: ""
+
+persistence:
+  defaultClass: true
+  defaultFsType: ext4
+  defaultMkfsParams: ""
+  defaultClassReplicaCount: 3
+  defaultDataLocality: disabled
+  reclaimPolicy: Delete
+  migratable: false
+  disableRevisionCounter: "true"
+  nfsOptions: ""
+  recurringJobSelector:
+    enable: false
+    jobList: []
+  backingImage:
+    enable: false
+    name: ~
+    dataSourceType: ~
+    dataSourceParameters: ~
+    expectedChecksum: ~
+  defaultDiskSelector:
+    enable: false
+    selector: ""
+  defaultNodeSelector:
+    enable: false
+    selector: ""
+  removeSnapshotsDuringFilesystemTrim: ignored
+  dataEngine: v1
+
+preUpgradeChecker:
+  jobEnabled: true
+  upgradeVersionCheck: true
+
+csi:
+  # -- Required for Talos Linux
+  kubeletRootDir: /var/lib/kubelet
+  attacherReplicaCount: ~
+  provisionerReplicaCount: ~
+  resizerReplicaCount: ~
+  snapshotterReplicaCount: ~
+
+defaultSettings:
+  backupTarget: ~
+  backupTargetCredentialSecret: ~
+  allowRecurringJobWhileVolumeDetached: ~
+  createDefaultDiskLabeledNodes: ~
+  # -- Path on each node where Longhorn stores volume data
+  defaultDataPath: /var/lib/longhorn
+  defaultDataLocality: ~
+  replicaSoftAntiAffinity: ~
+  replicaAutoBalance: ~
+  storageOverProvisioningPercentage: ~
+  storageMinimalAvailablePercentage: ~
+  storageReservedPercentageForDefaultDisk: ~
+  upgradeChecker: ~
+  # -- Default number of replicas for volumes created via the Longhorn UI
+  defaultReplicaCount: "3"
+  defaultLonghornStaticStorageClass: ~
+  backupstorePollInterval: ~
+  failedBackupTTL: ~
+  restoreVolumeRecurringJobs: ~
+  recurringSuccessfulJobsHistoryLimit: ~
+  recurringFailedJobsHistoryLimit: ~
+  recurringJobMaxRetention: ~
+  supportBundleFailedHistoryLimit: ~
+  taintToleration: ~
+  systemManagedComponentsNodeSelector: ~
+  priorityClass: &defaultPriorityClassNameRef "longhorn-critical"
+  autoSalvage: ~
+  autoDeletePodWhenVolumeDetachedUnexpectedly: ~
+  disableSchedulingOnCordonedNode: ~
+  replicaZoneSoftAntiAffinity: ~
+  replicaDiskSoftAntiAffinity: ~
+  nodeDownPodDeletionPolicy: ~
+  nodeDrainPolicy: ~
+  detachManuallyAttachedVolumesWhenCordoned: ~
+  replicaReplenishmentWaitInterval: ~
+  concurrentReplicaRebuildPerNodeLimit: ~
+  concurrentVolumeBackupRestorePerNodeLimit: ~
+  disableRevisionCounter: "true"
+  systemManagedPodsImagePullPolicy: ~
+  allowVolumeCreationWithDegradedAvailability: ~
+  autoCleanupSystemGeneratedSnapshot: ~
+  autoCleanupRecurringJobBackupSnapshot: ~
+  concurrentAutomaticEngineUpgradePerNodeLimit: ~
+  backingImageCleanupWaitInterval: ~
+  backingImageRecoveryWaitInterval: ~
+  guaranteedInstanceManagerCPU: ~
+  kubernetesClusterAutoscalerEnabled: ~
+  orphanAutoDeletion: ~
+  storageNetwork: ~
+  deletingConfirmationFlag: ~
+  engineReplicaTimeout: ~
+  snapshotDataIntegrity: ~
+  snapshotDataIntegrityImmediateCheckAfterSnapshotCreation: ~
+  snapshotDataIntegrityCronjob: ~
+  removeSnapshotsDuringFilesystemTrim: ~
+  fastReplicaRebuildEnabled: ~
+  replicaFileSyncHttpClientTimeout: ~
+  longGRPCTimeOut: ~
+  logLevel: ~
+  backupCompressionMethod: ~
+  backupConcurrentLimit: ~
+  restoreConcurrentLimit: ~
+  v1DataEngine: ~
+  v2DataEngine: ~
+  v2DataEngineHugepageLimit: ~
+  v2DataEngineGuaranteedInstanceManagerCPU: ~
+  allowEmptyNodeSelectorVolume: ~
+  allowEmptyDiskSelectorVolume: ~
+  allowCollectingLonghornUsageMetrics: ~
+  disableSnapshotPurge: ~
+  snapshotMaxCount: ~
+  v2DataEngineLogLevel: ~
+  v2DataEngineLogFlags: ~
+  freezeFilesystemForSnapshot: ~
+  autoCleanupSnapshotWhenDeleteBackup: ~
+  rwxVolumeFastFailover: ~
+
+privateRegistry:
+  createSecret: ~
+  registryUrl: ~
+  registryUser: ~
+  registryPasswd: ~
+  registrySecret: ~
+
+longhornManager:
+  log:
+    format: plain
+  priorityClass: *defaultPriorityClassNameRef
+  tolerations: []
+  nodeSelector: {}
+  serviceAnnotations: {}
+
+longhornDriver:
+  priorityClass: *defaultPriorityClassNameRef
+  tolerations: []
+  nodeSelector: {}
+
+longhornUI:
+  replicas: 2
+  priorityClass: *defaultPriorityClassNameRef
+  tolerations: []
+  nodeSelector: {}
+
+ingress:
+  enabled: false
+  ingressClassName: ~
+  host: sslip.io
+  tls: false
+  secureBackends: false
+  tlsSecret: longhorn.local-tls
+  path: /
+  pathType: ImplementationSpecific
+  annotations:
+  secrets:
+
+enablePSP: false
+namespaceOverride: ""
+annotations: {}
+
+serviceAccount:
+  annotations: {}
+
+metrics:
+  serviceMonitor:
+    enabled: false
+    additionalLabels: {}
+    annotations: {}
+    interval: ""
+    scrapeTimeout: ""
+    relabelings: []
+    metricRelabelings: []
+
+openshift:
+  enabled: false
+  ui:
+    route: "longhorn-ui"
+    port: 443
+    proxy: 8443
+
+enableGoCoverDir: false
